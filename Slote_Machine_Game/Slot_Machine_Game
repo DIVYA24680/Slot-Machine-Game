@@ -1,0 +1,60 @@
+import random
+bal=100
+emojis=["⭐","❤️","❄️"]
+result=[random.choice(emojis) for x in range(0,3)]
+print("--------------------------------------")
+print("Slot machine game")
+while bal>0:
+    print("--------------------------------------")
+    print("Symbols are  ")
+     
+    for x in emojis:
+        print(x,end="  ")
+    print()
+    print("--------------------------------------")
+    print(f"Your Balance is {bal}")
+    bet=int(input("Enter your bet"))
+    print("--------------------------------------")
+    print ("Spinning...")
+    print(result)
+    print("--------------------------------------")
+    if bal<bet:
+        print("Insuffiecient Balance.")
+         
+        continue
+    elif bet<=0:
+        print("Bet must be graeter than 0")
+        continue
+    
+    else:
+        
+        if result[0]==result[1]==result[2]:
+           
+           if result[0]=="⭐":
+              bal =bal+bet*1
+              print("You won points") 
+           elif result[0]=="❤️":
+              bal =bal+bet*2
+              print("You won points")
+           else:
+              bal =bal+bet*3
+              print("You won points")
+        else:
+           bal=bal-bet
+           print("You lost points")
+    print(f"Your balance is {bal}")        
+    play=input("Wanna play again?Y/N").lower()
+    if  play=="y": 
+        continue
+     
+        
+    else:
+        break
+print("--------------------------------------")
+print(f"Your balance is {bal}")
+if bal>0:
+    print("You won")
+else:
+    print("You lost")
+print("--------------------------------------")
+
